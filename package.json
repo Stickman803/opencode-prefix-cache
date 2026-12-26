@@ -1,0 +1,24 @@
+{
+  "name": "opencode-prefix-cache",
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "An OpenCode plugin that trims old pictures and tool output without breaking the prompt cache of a local model server.",
+  "exports": {
+    ".": "./index.js",
+    "./trim": "./trim.js"
+  },
+  "files": [
+    "index.js",
+    "trim.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/trim.test.mjs",
+    "test:opencode": "node test/opencode.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
