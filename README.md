@@ -10,9 +10,15 @@ A local server (llama.cpp and the like) keeps the last request in memory and onl
 - **`reach` caps how far back a change may land**, for models that can only step back a little (sliding-window attention, recurrent layers). What is already too far back stays whole for good.
 - **Nothing the model has not answered yet is touched.** Five files read in one step all arrive whole.
 
-## Use
+## Install and configure
 
-In `opencode.jsonc`:
+Use an OpenCode 2.x release with both the `context` and `compaction` hooks. Clone the plugin into a directory you plan to keep. The plugin runs directly from the checkout. You can skip `npm install`.
+
+```sh
+git clone https://github.com/Stickman803/opencode-prefix-cache.git
+```
+
+In `opencode.jsonc`, add the plugin as shown below. If you already have a `plugins` array, append just the object inside the brackets. Set `package` to the absolute path of the cloned directory and replace `my-local-server` with your provider ID. On Windows, use forward slashes in the path, for example `C:/plugins/opencode-prefix-cache`.
 
 ```jsonc
 {
@@ -25,7 +31,9 @@ In `opencode.jsonc`:
 }
 ```
 
-| Option | Default | |
+Restart OpenCode. With these settings, only the named provider gets shorter requests. The plugin keeps the newest picture and the two most recent long `read` results in full.
+
+| Option | Default | What it controls |
 |---|---|---|
 | `providers` | `[]` | provider IDs to trim for; empty means all |
 | `keepPictures` | `1` | newest tool results with pictures to keep |
