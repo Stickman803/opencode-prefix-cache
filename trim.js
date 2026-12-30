@@ -13,12 +13,17 @@ const DEFAULTS = {
   charsPerToken: 2.6,
   pictureTokens: 3072,
   messageTokens: 12,
+  loopbackImages: false,
+  loopbackProviders: [],
+  loopbackMaxEntries: 256,
 }
 
 export function settings(given = {}) {
   for (const [name, value] of Object.entries(given ?? {})) {
     if (!(name in DEFAULTS)) throw new Error("prefix-cache has no option " + name)
-    if (Array.isArray(DEFAULTS[name])) {
+    if (typeof DEFAULTS[name] === "boolean") {
+      if (typeof value !== "boolean") throw new Error("prefix-cache: " + name + " is true or false")
+    } else if (Array.isArray(DEFAULTS[name])) {
       if (!Array.isArray(value)) throw new Error("prefix-cache: " + name + " is a list")
     } else if (!(name === "reach" && value === null)) {
       const least = LEAST[name] ?? 0, whole = WHOLE.includes(name)
@@ -29,8 +34,8 @@ export function settings(given = {}) {
   return { ...DEFAULTS, ...given }
 }
 
-const LEAST = { batch: 1, charsPerToken: 0.1 }
-const WHOLE = ["keepPictures", "keepTexts", "batch", "longerThan", "head"]
+const LEAST = { batch: 1, charsPerToken: 0.1, loopbackMaxEntries: 1 }
+const WHOLE = ["keepPictures", "keepTexts", "batch", "longerThan", "head", "loopbackMaxEntries"]
 
 const isObject = (v) => v !== null && typeof v === "object"
 

@@ -140,8 +140,15 @@ test("a misspelt or wrong option stops the plugin from loading", () => {
   assert.throws(() => settings({ batch: 0.5 }), /batch is a whole number/)
   assert.throws(() => settings({ keepPictures: 1.5 }), /keepPictures is a whole number/)
   assert.throws(() => settings({ charsPerToken: 0 }), /charsPerToken is a number/)
+  assert.throws(() => settings({ loopbackImages: "yes" }), /loopbackImages is true or false/)
+  assert.throws(() => settings({ loopbackProviders: "local" }), /loopbackProviders is a list/)
+  assert.throws(() => settings({ loopbackMaxEntries: 0 }), /loopbackMaxEntries is a whole number, 1 or more/)
+  assert.throws(() => settings({ loopbackMaxEntries: 1.5 }), /loopbackMaxEntries is a whole number/)
   assert.equal(settings({ reach: null }).reach, null)
   assert.equal(settings(undefined).keepPictures, 1)
+  assert.equal(settings(undefined).loopbackImages, false)
+  assert.deepEqual(settings(undefined).loopbackProviders, [])
+  assert.equal(settings(undefined).loopbackMaxEntries, 256)
 })
 
 test("random chats: with reach no request ever steps back further than it, without it some do", () => {
